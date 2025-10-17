@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jessenia Pazmiño – Hoja de Vida Profesional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      transform: rotate(30deg);
+    }
+
+    .profile-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      background: white;
+      margin-bottom: 2rem;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 5px solid #2980b9;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      color: #1a5276;
+      border-bottom: 3px solid #3498db;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    h2 i {
+      background: #3498db;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    h3 {
+      color: #2980b9;
+      margin: 1.5rem 0 1rem 0;
+      font-size: 1.3rem;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    li::before {
+      content: '•';
+      color: #3498db;
+      font-size: 1.5rem;
+      position: absolute;
+      left: 0;
+      top: -0.2rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    a {
+      color: #2980b9;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #1a5276;
+      text-decoration: underline;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .contact-item:hover {
+      background: #e3f2fd;
+    }
+
+    .contact-item i {
+      font-size: 1.5rem;
+      color: #3498db;
+      width: 40px;
+      text-align: center;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-category {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #3498db;
+    }
+
+    .skill-category h4 {
+      color: #1a5276;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      background: #3498db;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    }
+
+    .social-link:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    }
+
+    .social-link i {
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #2c3e50;
+      color: #ecf0f1;
+      font-size: 1rem;
+      margin-top: 2rem;
+    }
+
+    .project-item {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      border-left: 4px solid #3498db;
+    }
+
+    .project-item strong {
+      color: #1a5276;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 2rem 1rem;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      main {
+        padding: 0 1rem;
+      }
+
+      section {
+        padding: 1.5rem;
+      }
+
+      .contact-info {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #3498db;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="profile-container">
+      <img src="https://i.ibb.co/2gFqGJv/jessenia-pazmino-foto-perfil.jpg" alt="Jessenia Pazmiño" class="profile-pic">
+    </div>
+    <h1>Jessenia Margoth Pazmiño Uchubanda</h1>
+    <p>Ingeniera en Logística y Transporte | Especialista en Cadena de Suministro y Comercio Exterior</p>
+  </header>
+
+  <main>
+    <section>
+      <h2><i class="fas fa-user"></i> Biografía</h2>
+      <p>
+        Ingeniera en Logística y Transporte por la Universidad Politécnica Estatal del Carchi, con sólida formación en el diseño, optimización e implementación de procesos logísticos desde aprovisionamiento hasta distribución. Orientada a reducir costos, mejorar la eficiencia de la cadena de suministro y garantizar la satisfacción del cliente mediante estrategias operativas y tecnologías innovadoras. 
+      </p>
+      <p>
+        Complementa su perfil técnico con formación en Auxiliar de Enfermería, lo que le permite integrar eficiencia operativa con sensibilidad humana, destacando especialmente en logística de salud, donde aplica bioseguridad, empatía y manejo de presión.
+      </p>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-address-book"></i> Datos de Contacto</h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>Correo</strong><br>
+            <a href="mailto:jessmargoth99@gmail.com">jessmargoth99@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <strong>WhatsApp</strong><br>
+            +593 99 840 7671
+          </div>
+        </div>
+      </div>
+      
+      <div class="links">
+        <a href="https://www.linkedin.com/in/jessy-pazmi%C3%B1o-b1363338a" class="social-link" target="_blank">
+          <i class="fab fa-linkedin"></i>
+          LinkedIn
+        </a>
+        <a href="https://github.com/JesseniaPazmino" class="social-link" target="_blank">
+          <i class="fab fa-github"></i>
+          GitHub
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-briefcase"></i> Intereses Profesionales</h2>
+      <ul>
+        <li>Gestión de la cadena de suministro</li>
+        <li>Logística de salud y bioseguridad</li>
+        <li>Comercio exterior y operaciones multimodales</li>
+        <li>Optimización de rutas y gestión de inventarios</li>
+        <li>Entornos virtuales para capacitación logística</li>
+        <li>Adopción de tecnologías emergentes en logística</li>
+      </ul>
+      <p>Mi meta es transformar operaciones logísticas mediante innovación tecnológica, combinando rigor técnico con calidez humana para aportar valor en entornos multidisciplinarios.</p>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-project-diagram"></i> Portafolio de Proyectos</h2>
+
+      <h3>2025</h3>
+      <div class="project-item">
+        <strong>VII Congreso Internacional de Ingenierías – UPEC</strong>
+        <span class="badge">Evento</span>
+        <p>Participación como asistente en evento enfocado en los Objetivos de Desarrollo Sostenible (ODS).</p>
+      </div>
+      
+      <div class="project-item">
+        <strong>VIII Congreso Internacional de Ciencias Económicas y Sociales</strong>
+        <span class="badge">Congreso</span>
+        <p>Asistente en congreso sobre innovación y cultura.</p>
+      </div>
+      
+      <div class="project-item">
+        <strong>Prácticas Profesionales en Inlog S.A.</strong>
+        <span class="badge">Prácticas</span>
+        <p>Apoyo en áreas de documentación, recepción de mercancías de importación, atención al cliente, despacho y control de inventarios en la sede de Pifo.</p>
+      </div>
+
+      <h3>2024</h3>
+      <div class="project-item">
+        <strong>Proyecto de Entornos Virtuales para Transporte de Carga Pesada</strong>
+        <span class="badge">Desarrollo</span>
+        <p>Colaboración institucional con empresas de Tulcán. Diseño de un prototipo funcional en Visual Studio que simula escenarios reales de transporte, incluyendo rutas críticas, manejo de cargas especiales, protocolos de seguridad y toma de decisiones bajo presión. Integración de gamificación y evaluación continua para capacitación segura y escalable.</p>
+      </div>
+
+      <h3>2023–2025</h3>
+      <div class="project-item">
+        <strong>Formación en Logística y Transporte</strong>
+        <span class="badge">Educación</span>
+        <p>Universidad Politécnica Estatal del Carchi, con énfasis en Comercio Exterior.</p>
+      </div>
+      
+      <div class="project-item">
+        <strong>Cursos complementarios</strong>
+        <span class="badge">Formación</span>
+        <p>Bioseguridad, Primeros Auxilios, Relaciones Humanas en Salud, Declaraciones Aduaneras.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-tools"></i> Habilidades Técnicas</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4><i class="fas fa-chart-line"></i> Análisis de Datos</h4>
+          <ul>
+            <li>Microsoft Excel (análisis de datos)</li>
+            <li>Power BI (visualización de informes)</li>
+            <li>R Estadístico (modelado básico)</li>
+          </ul>
+        </div>
+        
+        <div class="skill-category">
+          <h4><i class="fas fa-drafting-compass"></i> Diseño y Simulación</h4>
+          <ul>
+            <li>AutoCAD (diseño básico)</li>
+            <li>FlexSim (simulación logística)</li>
+            <li>ArcGIS (optimización de rutas)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Jessenia Margoth Pazmiño Uchubanda. Hoja de vida profesional digital.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+      <i class="fas fa-code"></i> Desarrollado con HTML, CSS y FontAwesome
+    </p>
+  </footer>
+
+</body>
+</html>
